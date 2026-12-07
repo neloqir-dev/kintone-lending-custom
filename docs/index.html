@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>備品の貸し出し台帳：kintone のカスタマイズ（見本・架空のデータ）</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="js/desktop.css">
+</head>
+<body>
+<div class="banner" role="note">見本（架空のデータ）：会社・人・備品はすべて架空です。kintone にはつないでいません。</div>
+<header class="top">
+  <h1>備品の貸し出し台帳（kintone のカスタマイズ）</h1>
+  <p>架空の会社「みなと設計」の kintone のアプリに入れる JavaScript の見本です。このページでは、<strong>kintone に入れるのと同じ JS</strong>（<code>lending-rules.js</code>・<code>desktop.js</code>）を、kintone のまね（<code>fake-kintone.js</code>）の上で動かしています。見た目は kintone のまねをしていません。今日は 2026-12-08（架空）として動きます。</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="list-h">
+    <div class="panel-head"><h2 id="list-h">貸し出しの一覧</h2><span id="header-space"></span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">番号</th><th scope="col">備品</th><th scope="col">借りる人</th><th scope="col">貸出日</th><th scope="col">返却予定日</th><th scope="col">状態</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <div class="cols">
+    <section class="panel" id="form-panel" aria-labelledby="form-h">
+      <h2 id="form-h">新しく貸し出す</h2>
+      <p class="hint">ためしに：<button type="button" class="link" data-try="ｐｃ－００３">ｐｃ－００３</button>・<button type="button" class="link" data-try="PC-001">PC-001（貸出中）</button>・<button type="button" class="link" data-try="CAM-002">CAM-002（貸し出していない）</button>・<button type="button" class="link" data-try="PC-999">PC-999（無い）</button></p>
+      <form id="form" novalidate>
+        <div id="top-error" class="top-error" role="alert" hidden></div>
+        <div class="field"><label for="f-備品コード">備品コード</label><input id="f-備品コード" data-code="備品コード" autocomplete="off"><p class="err" id="e-備品コード"></p></div>
+        <div class="field"><label for="f-備品名">備品名（保存のときに入る）</label><input id="f-備品名" data-code="備品名"><p class="err" id="e-備品名"></p></div>
+        <div class="field"><label for="f-借りる人">借りる人</label><input id="f-借りる人" data-code="借りる人" value="山内 こはる"><p class="err" id="e-借りる人"></p></div>
+        <div class="row2">
+          <div class="field"><label for="f-貸出日">貸出日</label><input id="f-貸出日" data-code="貸出日" type="date"><p class="err" id="e-貸出日"></p></div>
+          <div class="field"><label for="f-返却予定日">返却予定日</label><input id="f-返却予定日" data-code="返却予定日" type="date" value="2026-12-15"><p class="err" id="e-返却予定日"></p></div>
+        </div>
+        <button type="submit" class="primary">保存</button>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="log-h">
+      <h2 id="log-h">動いたイベントと API</h2>
+      <p class="hint">kintone で起きるイベントの名前と、カスタマイズが呼んだ API（まね）です。新しいものが上です。</p>
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </section>
+  </div>
+</main>
+<script src="js/fake-kintone.js"></script>
+<script src="js/data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

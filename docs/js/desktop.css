@@ -1,0 +1,5 @@
+/* 一覧で、期限を過ぎた貸出の「返却予定日」に付ける印（色だけに頼らず、文字の太さと記号も変える） */
+.lending-overdue { background: #fde8e4 !important; color: #8f1d0b !important; font-weight: 700; }
+.lending-overdue::before { content: "! "; }
+.lending-overdue-count { display: inline-block; margin-left: 12px; padding: 4px 10px; border-radius: 4px; background: #fde8e4; color: #8f1d0b; font-weight: 700; }
+.lending-overdue-count:empty { display: none; }

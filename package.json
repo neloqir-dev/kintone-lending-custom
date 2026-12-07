@@ -1,0 +1,11 @@
+{
+  "name": "kintone-lending-custom",
+  "private": true,
+  "version": "0.1.0",
+  "description": "備品の貸し出し台帳（kintone）の JavaScript カスタマイズの見本",
+  "scripts": {
+    "test": "node --test test/",
+    "build:demo": "./scripts/build-demo.sh"
+  },
+  "engines": { "node": ">=20" }
+}
